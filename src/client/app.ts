@@ -1,4 +1,4 @@
-const urlBackend = 'http://localhost:3000/api';
+const urlBackend = '/api';
 
 const formRegistro = document.getElementById('formRegistro') as HTMLFormElement;
 if (formRegistro) {
