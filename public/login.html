@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión | Proyecto</title>
+    <link rel="stylesheet" href="css/backgroundStyle.css">
+</head>
+<body>
+    <div class="contenedor">
+        <h2>Bienvenido de Nuevo</h2>
+        <form id="formLogin">
+            <div class="grupo-input">
+                <label>RUT o Correo:</label>
+                <input type="text" id="credencialLog" placeholder="Ingresa tu RUT o correo" required>
+            </div>
+            <div class="grupo-input">
+                <label>Contraseña:</label>
+                <input type="password" id="claveLog" placeholder="Ingresa tu contraseña" required>
+            </div>
+            <button type="submit">Ingresar al Sistema</button>
+        </form>
+        <p id="mensajeLog" class="mensaje"></p>
+        <a href="registro.html" class="enlace">¿No tienes cuenta? Regístrate aquí</a>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

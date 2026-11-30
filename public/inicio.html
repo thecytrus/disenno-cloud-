@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio | Proyecto</title>
+    <link rel="stylesheet" href="css/backgroundStyle.css">
+    <link rel="stylesheet" href="css/inicio.css">
+</head>
+<body>
+    <div class="contenedor contenedor-inicio" id="contenedor">
+        <div class="header-inicio">
+            <!-- BOTÓN CREAR PROYECTO ARRIBA A LA IZQUIERDA -->
+            <button type="button" id="btnAbrirModalProyecto" class="btn-nuevo-proyecto" title="Crear nuevo proyecto">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span>Nuevo proyecto</span>
+            </button>
+
+            <div class="acciones-usuario">
+                <!-- BOTÓN PARA ROTAR ENTRE VISTA SIMPLE Y AVANZADA -->
+                <button type="button" id="btnCambiarVista" class="btn-vista" title="Alternar entre vista simple y avanzada">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                        <path d="M3 3v5h5"></path>
+                        <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+                        <path d="M16 16h5v5"></path>
+                    </svg>
+                    <span id="textoVistaActual">Vista: Simple</span>
+                </button>
+
+                <!-- AVATAR + PESTAÑA EMERGENTE -->
+                <div class="usuario-menu">
+                    <button type="button" id="btnAvatar" class="avatar-btn" title="Opciones de cuenta">
+                        <div class="avatar-circulo">
+                            <span id="avatarIniciales">U</span>
+                            <span class="avatar-online"></span>
+                        </div>
+                    </button>
+
+                    <div id="menuEmergente" class="menu-emergente" hidden>
+                        <div class="menu-emergente-info">
+                            <strong id="menuNombre">Usuario</strong>
+                        </div>
+                        <hr class="menu-separador">
+                        <button type="button" id="btnSalir" class="menu-opcion-salir">Cerrar sesión</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SELECTOR DE PROYECTO -->
+        <div class="barra-selector-proyecto">
+            <div class="selector-proyecto-centro">
+                <button type="button" id="btnSelectorProyecto" class="selector-btn">
+                    <span id="selectorTextoActual">Sin proyectos registrados</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 9l6 6 6-6"></path>
+                    </svg>
+                </button>
+
+                <div id="dropdownProyectos" class="dropdown-proyectos" hidden>
+                    <input type="text" id="buscadorProyectos" placeholder="Buscar proyecto..." autocomplete="off">
+                    <ul id="listaProyectos" class="lista-proyectos"></ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="layout-inicio">
+            <div class="contenido-principal">
+                <!-- INFORMACIÓN BASE DEL PROYECTO -->
+                <div class="proyecto-card">
+                    <div class="proyecto-card-header">
+                        <div>
+                            <span id="proyCodigo" class="proy-badge">---</span>
+                            <h3 id="proyTitulo">Sin proyectos creados</h3>
+                        </div>
+                        <span id="proyEstado" class="proy-estado">Sin estado</span>
+                    </div>
+                    <p id="proyDescripcion" class="proy-descripcion">-</p>
+                    <div class="perfil">
+                        <div class="dato"><span>Responsable</span><span id="proyResponsable">-</span></div>
+                        <div class="dato"><span>Entrega</span><span id="proyFecha">-</span></div>
+                        <div class="dato"><span>Avance</span><span id="proyAvance">-</span></div>
+                    </div>
+
+                    <!-- DETALLE EXTENDIDO DEL PROYECTO (SOLO EN VISTA AVANZADA) -->
+                    <div id="vistaAvanzada" class="detalle-avanzado-proyecto" hidden>
+                        <hr class="separador-avanzado">
+
+                        <div class="perfil">
+                            <div class="dato"><span>Prioridad</span><span id="proyPrioridad">-</span></div>
+                            <div class="dato"><span>Tareas completadas</span><span id="proyTareas">-</span></div>
+                            <div class="dato"><span>Tecnologías</span><span id="proyStack">-</span></div>
+                            <div class="dato"><span>Rama / Repositorio</span><span id="proyRepo">-</span></div>
+                            <div class="dato"><span>Equipo asociado</span><span id="proyEquipo">-</span></div>
+                        </div>
+
+                        <div class="avanzado-columnas">
+                            <div class="bloque-avanzado">
+                                <h4>Hitos y entregables</h4>
+                                <ul id="proyHitos" class="lista-hitos"></ul>
+                            </div>
+
+                            <div class="bloque-avanzado">
+                                <h4>Observaciones técnicas</h4>
+                                <p id="proyObservaciones" class="texto-observaciones">-</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OBJETO DE VISTA DE DOCUMENTOS CON 3 BOTONES FIJOS + BOTÓN DESCARGAR SOLO EN DOCUMENTOS -->
+                <div class="proyecto-card documentos-card">
+                    <div class="proyecto-card-header">
+                        <div>
+                            <span id="docCodigo" class="proy-badge">---</span>
+                            <h3 id="docTitulo">Documento</h3>
+                        </div>
+                        <div class="doc-acciones-header">
+                            <span id="docTipo" class="proy-estado">-</span>
+                            <button type="button" id="btnDescargarDoc" class="btn-descargar-doc" title="Descargar documento" hidden>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                <span>Descargar</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 3 BOTONES FIJOS -->
+                    <div class="documentos-tabs-fijos">
+                        <button type="button" class="doc-chip activo" data-doc-tab="documento">Documento</button>
+                        <button type="button" class="doc-chip" data-doc-tab="requisitos">Requisitos de usuario</button>
+                        <button type="button" class="doc-chip" data-doc-tab="trazado">Matriz de trazado</button>
+                    </div>
+
+                    <p id="docDescripcion" class="proy-descripcion">-</p>
+
+                    <div class="perfil">
+                        <div class="dato"><span>Autor</span><span id="docAutor">-</span></div>
+                        <div class="dato"><span>Última modificación</span><span id="docFecha">-</span></div>
+                        <div class="dato"><span>Formato / Tamaño</span><span id="docTamano">-</span></div>
+                        <div class="dato"><span>Versión</span><span id="docVersion">-</span></div>
+                    </div>
+
+                    <!-- DETALLE EXTENDIDO DEL DOCUMENTO (SOLO EN VISTA AVANZADA) -->
+                    <div id="docVistaPreviaBox" class="bloque-avanzado" hidden>
+                        <h4>Detalle / Extracto del artefacto</h4>
+                        <p id="docExtracto" class="texto-observaciones">-</p>
+                    </div>
+                </div>
+
+                <!-- VISTA SIMPLE (preferencia_vista = 0) -->
+                <section id="vistaSimple" hidden></section>
+            </div>
+
+            <!-- FILA INFERIOR: NOTIFICACIONES (IZQUIERDA) + HISTORIAL DE CAMBIOS (DERECHA) -->
+            <div class="fila-inferior">
+                <!-- BARRA DE NOTIFICACIONES DESDE SQLITE -->
+                <aside class="barra-notificaciones">
+                    <div class="lista-titulo-header">
+                        <span class="lista-titulo-texto">Notificaciones</span>
+                        <span id="contadorNotificaciones" class="badge-notificaciones">0 nuevas</span>
+                    </div>
+                    <ul id="listaNotificaciones" class="lista-notificaciones">
+                        <li class="lista-fila">
+                            <div class="lista-info">
+                                <div class="lista-subtitulo">Cargando notificaciones...</div>
+                            </div>
+                        </li>
+                    </ul>
+                </aside>
+
+                <!-- TABLA HISTORIAL DE CAMBIOS DE PROYECTOS (SOLO LECTURA DESDE SQLITE) -->
+                <section class="panel-historial">
+                    <div class="historial-titulo">Historial de cambios del proyecto</div>
+                    <div class="tabla-scroll">
+                        <table class="tabla-historial">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Responsable</th>
+                                    <th>Cambio realizado</th>
+                                    <th>Fecha</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbodyHistorial">
+                                <tr>
+                                    <td colspan="4">Sin cambios registrados</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANTALLA EMERGENTE (MODAL) PARA CREAR PROYECTO -->
+    <div id="modalCrearProyecto" class="modal-overlay" hidden>
+        <div class="modal-proyecto" role="dialog" aria-modal="true" aria-labelledby="tituloModalProyecto">
+            <div class="modal-proyecto-header">
+                <div>
+                    <span class="proy-badge">NUEVO PROYECTO</span>
+                    <h3 id="tituloModalProyecto">Crear proyecto</h3>
+                </div>
+                <button type="button" id="btnCerrarModalProyecto" class="modal-cerrar" aria-label="Cerrar ventana">×</button>
+            </div>
+
+            <form id="formCrearProyecto" class="modal-proyecto-form">
+                <div class="modal-grid-2">
+                    <div class="campo-modal">
+                        <label for="inputProyId">Código / ID</label>
+                        <input type="text" id="inputProyId" placeholder="Ej: PRJ-01" required>
+                    </div>
+                    <div class="campo-modal">
+                        <label for="inputProyEstado">Estado</label>
+                        <select id="inputProyEstado">
+                            <option value="En progreso">En progreso</option>
+                            <option value="Activo">Activo</option>
+                            <option value="Revisión">Revisión</option>
+                            <option value="Planificado">Planificado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="campo-modal">
+                    <label for="inputProyNombre">Nombre del proyecto</label>
+                    <input type="text" id="inputProyNombre" placeholder="Ej: Gestión de Laboratorios" required>
+                </div>
+
+                <div class="campo-modal">
+                    <label for="inputProyDescripcion">Descripción</label>
+                    <textarea id="inputProyDescripcion" rows="2" placeholder="Describe el alcance general del proyecto..."></textarea>
+                </div>
+
+                <!-- SELECTOR DE PERSONAS ASOCIADAS AL PROYECTO -->
+                <div class="campo-modal">
+                    <label>Personas asociadas al proyecto</label>
+                    <div id="contenedorPersonasAsociadas" class="selector-personas-box"></div>
+                    <div class="fila-agregar-persona">
+                        <input type="text" id="inputNuevaPersona" placeholder="Agregar otra persona (nombre o correo)...">
+                        <button type="button" id="btnAgregarPersona" class="btn-agregar-persona">Añadir</button>
+                    </div>
+                </div>
+
+                <div class="modal-grid-3">
+                    <div class="campo-modal">
+                        <label for="inputProyResponsable">Responsable principal</label>
+                        <input type="text" id="inputProyResponsable" placeholder="Nombre del responsable">
+                    </div>
+                    <div class="campo-modal">
+                        <label for="inputProyFecha">Fecha de entrega</label>
+                        <input type="text" id="inputProyFecha" placeholder="Ej: 28/02/2027">
+                    </div>
+                    <div class="campo-modal">
+                        <label for="inputProyAvance">Avance</label>
+                        <input type="text" id="inputProyAvance" placeholder="Ej: 15%">
+                    </div>
+                </div>
+
+                <div class="modal-grid-2">
+                    <div class="campo-modal">
+                        <label for="inputProyPrioridad">Prioridad</label>
+                        <select id="inputProyPrioridad">
+                            <option value="Alta">Alta</option>
+                            <option value="Media" selected>Media</option>
+                            <option value="Baja">Baja</option>
+                        </select>
+                    </div>
+                    <div class="campo-modal">
+                        <label for="inputProyTareas">Tareas completadas</label>
+                        <input type="text" id="inputProyTareas" placeholder="Ej: 2 / 12 completadas">
+                    </div>
+                </div>
+
+                <div class="modal-grid-2">
+                    <div class="campo-modal">
+                        <label for="inputProyStack">Tecnologías</label>
+                        <input type="text" id="inputProyStack" placeholder="Ej: TypeScript, Node.js, SQLite">
+                    </div>
+                    <div class="campo-modal">
+                        <label for="inputProyRepo">Rama / Repositorio</label>
+                        <input type="text" id="inputProyRepo" placeholder="Ej: github.com/thecytrus/nuevo-repo (main)">
+                    </div>
+                </div>
+
+                <div class="campo-modal">
+                    <label for="inputProyHitos">Hitos y entregables (uno por línea)</label>
+                    <textarea id="inputProyHitos" rows="2" placeholder="Definición de alcance
+Prototipo de interfaz"></textarea>
+                </div>
+
+                <div class="campo-modal">
+                    <label for="inputProyObservaciones">Observaciones técnicas</label>
+                    <textarea id="inputProyObservaciones" rows="2" placeholder="Notas, riesgos o próximos pasos..."></textarea>
+                </div>
+
+                <div class="modal-proyecto-footer">
+                    <button type="button" id="btnCancelarModalProyecto" class="btn-secundario-modal">Cancelar</button>
+                    <button type="submit" class="btn-guardar-modal">Guardar proyecto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/inicio.js"></script>
+</body>
+</html>

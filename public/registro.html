@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Usuario | Proyecto</title>
+    <link rel="stylesheet" href="css/backgroundStyle.css">
+</head>
+<body>
+    <div class="contenedor">
+        <h2>Crear Cuenta</h2>
+        <form id="formRegistro">
+            <div class="grupo-input">
+                <label for="rutReg">RUT:</label>
+                <input type="text" id="rutReg" placeholder="12.345.678-9" required>
+            </div>
+            <div class="grupo-input">
+                <label for="correoReg">Correo electrónico:</label>
+                <input type="email" id="correoReg" placeholder="usuario@correo.com" required>
+            </div>
+            <div class="grupo-input">
+                <label for="claveReg">Contraseña:</label>
+                <input type="password" id="claveReg" placeholder="Crea una contraseña" required>
+            </div>
+            <div class="grupo-input">
+                <label for="nombreReg">Nombre:</label>
+                <input type="text" id="nombreReg" placeholder="Ingresa tu nombre" required>
+            </div>
+            <div class="grupo-input">
+                <label for="vistaReg">Preferencia de vista:</label>
+                <select id="vistaReg">
+                    <option value="0">Simple</option>
+                    <option value="1">Avanzada</option>
+                </select>
+            </div>
+            <div class="grupo-input">
+                <label for="educandusReg">Educandus (opcional):</label>
+                <input type="text" id="educandusReg" placeholder="Ingresa tu educandus">
+            </div>
+            <button type="submit">Registrarse</button>
+        </form>
+        <p id="mensajeReg" class="mensaje"></p>
+        <a href="login.html" class="enlace">¿Ya tienes cuenta? Inicia sesión aquí</a>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
